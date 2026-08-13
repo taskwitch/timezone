@@ -22,6 +22,8 @@ const elements = {
     dstTzResults: document.getElementById("dst-tz-results"),
     resultTime: document.getElementById("result-time"),
     resultMeta: document.getElementById("result-meta"),
+    linkUrl: document.getElementById("link-url"),
+    copyLinkButton: document.getElementById("copy-link-button"),
     swapButton: document.getElementById("swap-button"),
     status: document.getElementById("status"),
     mapRoot: document.getElementById("map-root"),
@@ -69,6 +71,7 @@ function render() {
     }
 
     syncUrl(state);
+    elements.linkUrl.textContent = location.href;
 }
 
 function autoTitle(state) {
@@ -191,6 +194,14 @@ async function init() {
     elements.srcTime.addEventListener("change", () => setState({ srcTime: elements.srcTime.value }));
     elements.swapButton.addEventListener("click", () => {
         setState({ srcTz: state.dstTz, dstTz: state.srcTz });
+    });
+    elements.copyLinkButton.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(location.href);
+            setStatus("Link copied to clipboard.", "success");
+        } catch (err) {
+            setStatus("Could not copy link.", "error");
+        }
     });
 
     render();

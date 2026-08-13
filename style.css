@@ -277,13 +277,14 @@ button.secondary:hover {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     gap: 20px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .tz-column {
     display: grid;
     gap: 14px;
     align-content: start;
+    min-width: 0;
 }
 
 .tz-column-title {
@@ -293,6 +294,14 @@ button.secondary:hover {
     text-transform: uppercase;
     font-weight: 700;
     font-family: var(--body-font);
+}
+
+#src-time {
+    padding-top: 26px;
+    padding-bottom: 26px;
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: normal;
 }
 
 .tz-swap {
@@ -396,6 +405,45 @@ button.secondary:hover {
     color: #fff;
     font-size: 11px;
     font-weight: 700;
+}
+
+.field-label {
+    margin: 0;
+    color: var(--vintage-meta);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.link-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 9px 9px 9px 14px;
+    background: var(--code-block-bg);
+    border: 1px solid var(--vintage-code-border);
+    border-radius: var(--radius);
+}
+
+.link-box-url {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    color: var(--content);
+    font-family: var(--code-font);
+    font-size: 12.5px;
+}
+
+.link-box-copy {
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+.status.success {
+    color: var(--success);
 }
 
 /* --- Map --- */
