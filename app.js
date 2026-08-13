@@ -71,7 +71,7 @@ function render() {
     }
 
     syncUrl(state);
-    elements.linkUrl.textContent = location.href;
+    elements.linkUrl.textContent = buildShareUrl(state);
 }
 
 function autoTitle(state) {
@@ -197,7 +197,7 @@ async function init() {
     });
     elements.copyLinkButton.addEventListener("click", async () => {
         try {
-            await navigator.clipboard.writeText(location.href);
+            await navigator.clipboard.writeText(buildShareUrl(state));
             setStatus("Link copied to clipboard.", "success");
         } catch (err) {
             setStatus("Could not copy link.", "error");

@@ -93,3 +93,14 @@ function syncUrl(state) {
     const url = `${location.pathname}?${params.toString()}`;
     history.replaceState(null, "", url);
 }
+
+// Deliberately omits dtz: a shared link should show *the recipient's own tz* as the
+// destination (their browser tz, via loadInitialState's fallback), not the sender's -
+// unlike location.href, which keeps dtz to preserve the sender's own view when reloaded.
+function buildShareUrl(state) {
+    const params = new URLSearchParams();
+    params.set("sdt", `${state.srcDate}T${state.srcTime}`);
+    params.set("stz", state.srcTz);
+    if (state.customTitle) params.set("title", state.customTitle);
+    return `${location.origin}${location.pathname}?${params.toString()}`;
+}
