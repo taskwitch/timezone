@@ -22,9 +22,9 @@
     --tz-night-overlay: rgba(15, 23, 42, 0.16);
     --tz-land: #c7c5c5;
 
-    --body-font: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Times New Roman", "Songti SC", "SimSong", "思源宋体 CN", "黑体", "宋体", serif;
-    --heading-font: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Times New Roman", "黑体", "宋体", serif;
-    --code-font: monospace, "Consolas", "SimSong", "思源宋体 CN";
+    --body-font: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Times New Roman", "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "思源宋體 TW", "PMingLiU", "新細明體", "PingFang TC", "Microsoft JhengHei", serif;
+    --heading-font: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Times New Roman", "PingFang TC", "Heiti TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Songti TC", "PMingLiU", serif;
+    --code-font: monospace, "Consolas", "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "思源宋體 TW", "MingLiU", "PMingLiU";
 
     color-scheme: light;
 }
